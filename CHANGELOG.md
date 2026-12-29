@@ -25,10 +25,12 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   no change at the peak.
 
 ### Known issues
-- **FAC master can hang on cold hydrogen.** With FAC c8665d3 (28 December 2026) the
-  average-atom model did not finish for hydrogen at 0.5-0.84 g/cc and 0.25 eV, which
-  stops compounds such as water. For cold C, Al, Cu, Ag and Au it runs, and proton
-  stopping is within 1% of FAC b81f7d1, except Al near 1 keV (2%).
+- **FAC master is slow on cold hydrogen.** With FAC c8665d3 (28 December 2026) the
+  average-atom model took about 8.5 minutes for hydrogen at 0.54 and 0.84 g/cc and 0.25
+  eV, against 12-18 seconds with FAC b81f7d1 on the same machine. Compounds such as water
+  are slow for the same reason. An earlier version of this note said it hangs; it does
+  finish. Proton stopping in cold H, C, Al, Cu, Ag and Au is within 1% of that from FAC
+  b81f7d1, except Al near 1 keV (2%).
 - **The stopping tables in `data/` predate the Bloch term**, which was added on 24 June
   2026. Rerunning cold C, Al, Cu, Ag or Au with the default `--mloss=24` gives values up
   to 1.4% lower near 0.5 MeV/u; the stopping peak is unchanged.

@@ -53,8 +53,9 @@ make install-pfac
 ```
 
    dedx.py also runs with the FAC master branch from commit 6e15687 (27 December  
-   2026), but that version can hang on cold targets that contain hydrogen, such as  
-   water. Master versions between 19 March and 26 December 2026 do not work.  
+   2026), but that version is much slower on cold targets that contain hydrogen,  
+   such as water (minutes instead of seconds). Master versions between  
+   19 March and 26 December 2026 do not work.  
    With any version, keep the default average atom settings: the dedx parameters  
    were fitted to densities computed with them.  
 
