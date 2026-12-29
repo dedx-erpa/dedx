@@ -56,7 +56,8 @@ the surrogate.
 ## 6. Corrections and their regimes
 
 - **Bloch (Z⁴)** is a fast-projectile (Bethe-regime) correction; it is switched off
-  for sub-thermal projectiles (v < v_th) so it does not over-correct a slow alpha.
+  for projectiles slower than the electrons (thermal or Fermi velocity) so it does not
+  over-correct a slow alpha in a hot or a dense, degenerate plasma.
 - **Strong-collision (Zwicknagel) + local-field** activate only at strong coupling
   (Γ ≳ 1); they are inactive in weakly-coupled plasmas (e.g. Cayzac, Γ ≈ 0.01),
   where the model reduces to bare RPA.

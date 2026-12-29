@@ -716,10 +716,13 @@ c     Active for the 2X modes.
             fcut = exp(-(vcut/vb)**4)
 c ... also suppress Bloch in the sub-thermal (v < v_th) regime, where the RPA
 c     loss number is small and the perturbative Z_b (Bloch) expansion over-
-c     corrects.  Key on the PURE thermal velocity vth^2 = 2 te/Hartree (te in
-c     eV): negligible in cold matter (leaves those fits untouched), large in
-c     hot plasmas.  fth ~ 1 for v > v_th (Bethe regime); -> 0 for v << v_th.
+c     corrects.  Key on the electron velocity: vth^2 = 2 te/Hartree (te in eV)
+c     plus the Fermi term below.  fth ~ 1 for fast ions (Bethe regime); -> 0
+c     for ions much slower than the electrons.
+c     Add the local Fermi velocity squared, vF^2 = (3 pi^2 n)^(2/3) in a.u., so
+c     the cutoff also holds in degenerate plasmas (v_th alone is not enough).
             vth2 = 2d0*te/27.2114d0
+     +           + (3d0*9.8696044d0*xn)**(2d0/3d0)
             fth = exp(-(0.4d0*vth2/v2b)**2)
             ybloch = -y2b*sumb*fcut*fth
          endif

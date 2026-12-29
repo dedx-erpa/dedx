@@ -14,6 +14,15 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   6e15687 (27 December 2026).
 - **README:** recommends FAC commit b81f7d1 instead of the latest master branch, gives
   build steps, and corrects the `--taa` default (0.25 eV, not 0.5 eV).
+- **The Bloch term is now cut off in dense, degenerate plasmas.** The cutoff for slow
+  ions used only the electron thermal velocity. It now uses the thermal and local Fermi
+  velocities, vth^2 + vF^2 with vF^2 = (3 pi^2 n)^(2/3) in atomic units. Version 1.0.0
+  lowered the electronic stopping of a 3.5 MeV alpha in 1 keV DT by 28% at 1000 g/cc and
+  50% at 5000 g/cc, with an unphysical dip in the curve; the term is now 1% or less there
+  and the dip is gone. At 10 keV and 10-1000 g/cc the 3.5 MeV alpha stopping and range
+  are unchanged. The reduction for 0.586 MeV/u N ions in 150 eV carbon (Cayzac 2017) is
+  unchanged at 8.6%. Cold C, Al, Cu, Ag and Au proton stopping rises by up to 1.6%, with
+  no change at the peak.
 
 ### Known issues
 - **FAC master can hang on cold hydrogen.** With FAC c8665d3 (28 December 2026) the
@@ -21,12 +30,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   stops compounds such as water. For cold C, Al, Cu, Ag and Au it runs, and proton
   stopping is within 1% of FAC b81f7d1, except Al near 1 keV (2%).
 - **The stopping tables in `data/` predate the Bloch term**, which was added on 24 June
-  2026. Rerunning a cold target with the default `--mloss=24` gives values up to about
-  3% lower near 0.5 MeV/u; the stopping peak is unchanged.
-- **The Bloch term is not reliable in dense, degenerate plasmas.** Its cutoff depends
-  on the electron temperature but not on the Fermi velocity. For 3.5 MeV alphas in DT
-  at 1 keV it lowers the electronic stopping by about 28% at 1000 g/cc and 50% at 5000
-  g/cc, with an unphysical dip in the curve. `--mloss=14` leaves the term out.
+  2026. Rerunning cold C, Al, Cu, Ag or Au with the default `--mloss=24` gives values up
+  to 1.4% lower near 0.5 MeV/u; the stopping peak is unchanged.
 
 ## [1.0.0] - 2026-10-20
 

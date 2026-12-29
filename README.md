@@ -99,7 +99,8 @@ make install-pfac
        Bloch terms.  The Bloch (Z^4) term is the leading nonperturbative
        projectile-charge correction; it is regularized by a velocity cutoff
        so that it vanishes at the cold-matter stopping peaks (leaving the cold
-       fits unchanged) and is active at the higher velocities of hot plasmas,
+       fits unchanged) and for ions slower than the plasma electrons (thermal
+       or Fermi velocity), is active at the higher velocities of hot plasmas,
        and is capped so the stopping cannot go negative.  
        By default, the bound electron correction term is included.  
        if mloss has a third digit of 1, the bound electron correction
