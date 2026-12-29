@@ -7,6 +7,30 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 ### Fixed
+- **`dedx.py` accepts the revised FAC interface.** FAC changed its average-atom model
+  in March 2026 (commit 794a30a). From then on `dedx.py` stopped with `unexpected
+  keyword argument 'sc'`, because the argument had been renamed `scp`; it now accepts
+  either name. FAC itself failed with its default average-atom settings until commit
+  6e15687 (27 December 2026).
+- **README:** recommends FAC commit b81f7d1 instead of the latest master branch, gives
+  build steps, and corrects the `--taa` default (0.25 eV, not 0.5 eV).
+
+### Known issues
+- **FAC master can hang on cold hydrogen.** With FAC c8665d3 (28 December 2026) the
+  average-atom model did not finish for hydrogen at 0.5-0.84 g/cc and 0.25 eV, which
+  stops compounds such as water. For cold C, Al, Cu, Ag and Au it runs, and proton
+  stopping is within 1% of FAC b81f7d1, except Al near 1 keV (2%).
+- **The stopping tables in `data/` predate the Bloch term**, which was added on 24 June
+  2026. Rerunning a cold target with the default `--mloss=24` gives values up to about
+  3% lower near 0.5 MeV/u; the stopping peak is unchanged.
+- **The Bloch term is not reliable in dense, degenerate plasmas.** Its cutoff depends
+  on the electron temperature but not on the Fermi velocity. For 3.5 MeV alphas in DT
+  at 1 keV it lowers the electronic stopping by about 28% at 1000 g/cc and 50% at 5000
+  g/cc, with an unphysical dip in the curve. `--mloss=14` leaves the term out.
+
+## [1.0.0] - 2026-10-20
+
+### Fixed
 - **Bloch (Z^4) correction no longer over-suppresses sub-thermal-projectile
   stopping in hot plasmas.** For a projectile slower than the thermal electrons
   (v < v_th), the RPA loss number is small, so the additive negative Bloch term

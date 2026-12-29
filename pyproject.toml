@@ -38,7 +38,8 @@ plot = ["matplotlib"]
 test = ["pytest>=7"]
 docs = ["sphinx", "sphinx-rtd-theme"]
 # NOTE: the *compute* pipeline (dedx.py) additionally requires `pfac`, the Python
-# interface to FAC (https://github.com/flexible-atomic-code/fac, master branch),
+# interface to FAC (https://github.com/flexible-atomic-code/fac, commit b81f7d1;
+# see README.md),
 # plus a gfortran build of dedx.f via `make` (see Makefile).  These are not PyPI
 # dependencies and are not needed to read results through `dedx_erpa`.
 

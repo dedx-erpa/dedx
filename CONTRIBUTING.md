@@ -11,7 +11,7 @@ dedx-erpa is part research code, part installable package:
 - **Compute pipeline** (`dedx.py`, `dief.py`, `nuclear.py`, `nuclear_gk.py`,
   `rd.py`, `dedx.f`, the `*.py` validation drivers) generates stopping powers.
   It requires `pfac` (the Python interface to [FAC](https://github.com/flexible-atomic-code/fac),
-  master branch) and a `gfortran` build of `dedx.f` via `make`.
+  commit `b81f7d1`; see README.md) and a `gfortran` build of `dedx.f` via `make`.
 - **`dedx_erpa/`** is a small, dependency-light package that exposes the results
   through [`astropy.units`](https://docs.astropy.org/en/stable/units/) quantities
   for interoperability with PlasmaPy and the scientific-Python ecosystem. It only

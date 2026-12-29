@@ -35,8 +35,28 @@ Instructions for running dedx.py:
 
 1. Download and install FAC from https://github.com/flexible-atomic-code,  
    which is needed for computing electron density distributions with  
-   average atom models. The latest version in the master branch is required.  
-   Previous releases of FAC is not compatible with dedx-erpa.  
+   average atom models. Use FAC commit b81f7d1 (November 2023). It runs elements  
+   and compounds, and reproduces the electron densities in data/ most closely.  
+   With conda, on Linux or macOS:  
+
+```
+conda create -n dedx -c conda-forge python=3.11 numpy scipy matplotlib "setuptools<75" pip make c-compiler=1.11 fortran-compiler=1.11 gnuconfig
+conda activate dedx
+git clone https://github.com/flexible-atomic-code/fac.git
+cd fac
+git checkout b81f7d1
+cp "$CONDA_PREFIX"/share/gnuconfig/config.* .
+./configure --prefix="$CONDA_PREFIX"
+make lib
+make pfac
+make install-pfac
+```
+
+   dedx.py also runs with the FAC master branch from commit 6e15687 (27 December  
+   2026), but that version can hang on cold targets that contain hydrogen, such as  
+   water. Master versions between 19 March and 26 December 2026 do not work.  
+   With any version, keep the default average atom settings: the dedx parameters  
+   were fitted to densities computed with them.  
 
 2. Modify Makefile and compile dedx.f using make  
 
@@ -49,7 +69,7 @@ Instructions for running dedx.py:
       e.g., Al2O3 for aluminum oxide.  
 --d=  target density in g/cc  
 --t=  target temperature in eV  
---taa= min temperature used for running average atom model. default 0.5 eV.  
+--taa= min temperature used for running average atom model. default 0.25 eV.  
        run aa model with very low temperatures can cause convergence problems.  
        electron density distribution of 0.5 eV aa model is practically the same  
        as the room temperature case of 0.025 eV.  

@@ -4,7 +4,7 @@ from pfac import aa
 from pfac import fac
 import rd
 from optparse import OptionParser
-import os, time
+import inspect, os, time
 from dts import *
 
 # cold gap-table family for the Levine-Louie band-gap correction (icb=3).
@@ -219,12 +219,14 @@ if __name__ == '__main__':
             opts.d = getden(opts.zt)
     if opts.aa > 1:
         t0 = time.time()
+        # FAC renamed AA's "sc" argument to "scp" in March 2026 (commit 794a30a)
+        sckey = 'scp' if 'scp' in inspect.signature(aa.AA.__init__).parameters else 'sc'
         taa = max(opts.t, opts.taa)
         if len(zc) > 0:
             if opts.v > 0:
                 print('running avgatom zc=%s wc=%s fc=%s d=%g t=%g'%(opts.zc, opts.wc, opts.fc, opts.d, taa))
             a = aa.AA(z=zc, d=opts.d, t=taa, wm=wc, dd=opts.od, bqp=opts.bqp,
-                      ewm=opts.ewm, ewf=opts.ewf, sc=opts.sc, pmi=opts.pmi, nc=opts.npaa)
+                      ewm=opts.ewm, ewf=opts.ewf, **{sckey: opts.sc}, pmi=opts.pmi, nc=opts.npaa)
             a.run(opts.maa)
             t1 = time.time()
             if opts.v > 0:
@@ -233,7 +235,7 @@ if __name__ == '__main__':
             if opts.v > 0:
                 print('running avgatom z=%d d=%g t=%g ...'%(opts.zt,opts.d,taa))
             a = aa.AA(z=opts.zt, d=opts.d, t=taa, dd=opts.od, bqp=opts.bqp,
-                      ewm=opts.ewm, ewf=opts.ewf, sc=opts.sc, pmi=opts.pmi)
+                      ewm=opts.ewm, ewf=opts.ewf, **{sckey: opts.sc}, pmi=opts.pmi)
             a.run()
             t1 = time.time()
             if opts.v > 0:
